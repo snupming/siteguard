@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteGuard — Is Your Website Legally Safe?</title>
+<meta name="description" content="Free legal risk scan for your website. Check privacy, accessibility & cookie compliance in 30 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface-2: #1a1a26;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --text-muted: #8888a0;
+    --accent: #ff3b3b;
+    --accent-glow: rgba(255, 59, 59, 0.15);
+    --green: #22c55e;
+    --yellow: #eab308;
+    --red: #ef4444;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1rem 2rem;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-weight: 700; font-size: 1.1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .logo-icon {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .nav-badge {
+    font-size: 0.7rem;
+    background: var(--accent-glow);
+    color: var(--accent);
+    border: 1px solid rgba(255,59,59,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-family: var(--mono);
+  }
+
+  /* --- HERO --- */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,59,59,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .alert-banner {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-glow);
+    border: 1px solid rgba(255,59,59,0.25);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+  @keyframes pulse-border {
+    0%, 100% { border-color: rgba(255,59,59,0.25); }
+    50% { border-color: rgba(255,59,59,0.5); }
+  }
+  .alert-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  h1 .highlight {
+    color: var(--accent);
+    position: relative;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 550px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  /* --- SCAN FORM --- */
+  .scan-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+  }
+  .scan-box h3 {
+    font-size: 0.85rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .input-row {
+    display: flex; gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .input-row input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-row input:focus {
+    border-color: var(--accent);
+  }
+  .input-row input::placeholder {
+    color: #555570;
+  }
+  .btn-scan {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.85rem 1.5rem;
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-scan:hover {
+    background: #e63333;
+    transform: translateY(-1px);
+  }
+  .scan-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .scan-note span { color: var(--green); }
+
+  /* --- EMAIL COLLECT (shown after scan click) --- */
+  .email-step {
+    display: none;
+  }
+  .email-step.active {
+    display: block;
+    animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .email-step p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .email-step p strong { color: var(--text); }
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  .success-msg.active { display: block; }
+  .success-msg .check {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .success-msg h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .success-msg p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* --- STATS BAR --- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 700px;
+    width: 100%;
+    margin-top: 4rem;
+  }
+  .stat {
+    background: var(--surface);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .stat-num.red { color: var(--red); }
+  .stat-num.yellow { color: var(--yellow); }
+  .stat-num.white { color: var(--text); }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* --- PROBLEMS SECTION --- */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .section .lead {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .risk-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  .risk-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .risk-card:hover {
+    border-color: var(--accent);
+  }
+  .risk-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .risk-card h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .risk-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .risk-card .fine {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: var(--accent-glow);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+  }
+
+  /* --- HOW IT WORKS --- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    counter-reset: step;
+  }
+  .step {
+    counter-increment: step;
+    position: relative;
+    padding-left: 0;
+  }
+  .step::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--mono);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--surface-2);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+    -webkit-text-stroke: 1px var(--border);
+  }
+  .step h4 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+  .step p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* --- PRICING --- */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+  }
+  .price-card.featured {
+    border-color: var(--accent);
+    position: relative;
+  }
+  .price-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -10px; left: 50%; transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.65rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    padding: 0.25rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  .price-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .price-card .price {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.75rem 0;
+  }
+  .price-card .price span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .price-card ul {
+    list-style: none;
+    margin: 1.25rem 0;
+  }
+  .price-card li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 0.3rem 0;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .price-card li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .btn-price {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 10px;
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-price.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-price.primary:hover { background: #e63333; }
+  .btn-price.secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-price.secondary:hover { border-color: var(--text-muted); }
+
+  /* --- CTA FINAL --- */
+  .cta-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    position: relative;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,59,59,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .cta-section p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 640px) {
+    nav { padding: 0.75rem 1rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    .scan-box { padding: 1.25rem; }
+    .input-row { flex-direction: column; }
+    .stats { grid-template-columns: 1fr; }
+    .section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🛡</div>
+    SiteGuard
+  </div>
+  <div class="nav-badge">Coming Soon — Free Beta</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="alert-banner">
+    <span class="alert-dot"></span>
+    96% of websites fail legal compliance checks
+  </div>
+
+  <h1>Is your website <span class="highlight">legally safe?</span></h1>
+
+  <p class="subtitle">
+    GDPR, CCPA, ADA, WCAG, Cookie laws — one scan reveals every legal risk on your site. Free. 30 seconds.
+  </p>
+
+  <!-- SCAN BOX -->
+  <div class="scan-box">
+    <!-- Step 1: URL input -->
+    <div id="step-url">
+      <h3>🔍 Free Legal Risk Scan</h3>
+      <div class="input-row">
+        <input type="url" id="url-input" placeholder="https://yourwebsite.com" />
+        <button class="btn-scan" id="btn-scan">Scan Now</button>
+      </div>
+      <p class="scan-note"><span>✓</span> Free forever for 1 site — No credit card</p>
+    </div>
+
+    <!-- Step 2: Email collect -->
+    <div id="step-email" class="email-step">
+      <p><strong>Almost done!</strong> We'll email your full legal risk report — privacy, cookies, accessibility & compliance score.</p>
+      <div class="input-row">
+        <input type="email" id="email-input" placeholder="your@email.com" />
+        <button class="btn-scan" id="btn-email">Get My Report</button>
+      </div>
+      <p class="scan-note">We'll notify you when your scan is ready (launching soon)</p>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div id="step-success" class="success-msg">
+      <div class="check">✅</div>
+      <h4>You're on the list!</h4>
+      <p>We'll email your legal risk report as soon as SiteGuard launches.</p>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num red">€20M</div>
+      <div class="stat-label">Max GDPR fine</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num yellow">5,000+</div>
+      <div class="stat-label">ADA lawsuits in 2025</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num white">96%</div>
+      <div class="stat-label">Sites failing WCAG</div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="section">
+  <div class="section-label">The Problem</div>
+  <h2>Your website is probably breaking the law right now</h2>
+  <p class="lead">Most website owners don't know they're violating privacy, accessibility, and cookie regulations across multiple jurisdictions — until they get fined or sued.</p>
+
+  <div class="risk-cards">
+    <div class="risk-card">
+      <div class="risk-icon">🍪</div>
+      <h4>Cookie & Privacy Violations</h4>
+      <p>No consent banner? Wrong implementation? GDPR and CCPA require explicit consent before tracking. Most sites get this wrong.</p>
+      <span class="fine">Fine: up to €20M or 4% revenue</span>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">♿</div>
+      <h4>Accessibility Lawsuits</h4>
+      <p>5,000+ ADA lawsuits in 2025 alone. The EU Accessibility Act now applies to all businesses. Overlays don't protect you.</p>
+      <span class="fine">37% increase year over year</span>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">📄</div>
+      <h4>Missing Legal Policies</h4>
+      <p>Privacy policy outdated? No terms of service? No return policy? Each is a separate violation under different laws.</p>
+      <span class="fine">Fine: $2,500–$7,988 per violation</span>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">🤖</div>
+      <h4>AI Content Disclosure</h4>
+      <p>Using AI to generate content? The EU AI Act (Aug 2026) requires disclosure. Most businesses aren't prepared.</p>
+      <span class="fine">Fine: up to 7% global revenue</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-label">How It Works</div>
+  <h2>30 seconds to know your legal risk</h2>
+  <p class="lead">No signup required for a basic scan. Just paste your URL.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h4>Paste your URL</h4>
+      <p>Enter any website address. We scan the entire site automatically.</p>
+    </div>
+    <div class="step">
+      <h4>AI scans everything</h4>
+      <p>Cookies, trackers, accessibility issues, missing policies, consent flows — all checked against current laws.</p>
+    </div>
+    <div class="step">
+      <h4>Get your score</h4>
+      <p>A clear A–F grade with specific issues and step-by-step fix instructions. No legal jargon.</p>
+    </div>
+    <div class="step">
+      <h4>Fix & monitor</h4>
+      <p>Follow the guide to fix issues. Pro users get weekly re-scans and alerts when laws change.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <div class="section-label">Simple Pricing</div>
+  <h2>Cheaper than a single lawyer consultation</h2>
+  <p class="lead">One tool replaces CookieYes + accessiBe + Termly. Save $100+/month.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h4>Free</h4>
+      <div class="price">$0</div>
+      <ul>
+        <li>1 site scan per month</li>
+        <li>Basic compliance score (A–F)</li>
+        <li>Top 5 issues identified</li>
+        <li>Email summary report</li>
+      </ul>
+      <button class="btn-price secondary" onclick="scrollToScan()">Start Free Scan</button>
+    </div>
+    <div class="price-card featured">
+      <h4>Pro</h4>
+      <div class="price">$9 <span>/month</span></div>
+      <ul>
+        <li>Weekly automated re-scans</li>
+        <li>Full detailed report + fix guide</li>
+        <li>Cookie & tracker detection</li>
+        <li>Accessibility audit (WCAG 2.1 AA)</li>
+        <li>Policy templates auto-generated</li>
+        <li>Law change alerts</li>
+      </ul>
+      <button class="btn-price primary" onclick="scrollToScan()">Join Waitlist</button>
+    </div>
+    <div class="price-card">
+      <h4>Agency</h4>
+      <div class="price">$49 <span>/month</span></div>
+      <ul>
+        <li>Up to 20 client sites</li>
+        <li>White-label PDF reports</li>
+        <li>Client dashboard</li>
+        <li>Priority support</li>
+        <li>Everything in Pro</li>
+      </ul>
+      <button class="btn-price secondary" onclick="scrollToScan()">Join Waitlist</button>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <h2>Don't wait for the lawsuit</h2>
+  <p>Join 0 website owners who've already checked their legal risk. Free scan launching soon.</p>
+  <button class="btn-scan" onclick="scrollToScan()" style="padding: 1rem 2.5rem; font-size: 1rem;">
+    Scan My Website — Free
+  </button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 SiteGuard. All rights reserved. Not legal advice — informational compliance scanning tool.</p>
+</footer>
+
+<script>
+  // Smooth scroll to scan
+  function scrollToScan() {
+    document.querySelector('.scan-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('url-input').focus();
+  }
+
+  // Step flow
+  const btnScan = document.getElementById('btn-scan');
+  const btnEmail = document.getElementById('btn-email');
+  const urlInput = document.getElementById('url-input');
+  const emailInput = document.getElementById('email-input');
+
+  btnScan.addEventListener('click', () => {
+    const url = urlInput.value.trim();
+    if (!url) { urlInput.style.borderColor = 'var(--accent)'; return; }
+
+    document.getElementById('step-url').style.display = 'none';
+    document.getElementById('step-email').classList.add('active');
+    emailInput.focus();
+  });
+
+  btnEmail.addEventListener('click', async () => {
+    const email = emailInput.value.trim();
+    if (!email || !email.includes('@')) { emailInput.style.borderColor = 'var(--accent)'; return; }
+
+    btnEmail.disabled = true;
+    btnEmail.textContent = 'Saving...';
+
+    try {
+      const res = await fetch('https://nwcmdjghfconbnwqgzmf.supabase.co/rest/v1/leads', {
+        method: 'POST',
+        headers: {
+          'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53Y21kamdoZmNvbmJud3Fnem1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5MzU4NTksImV4cCI6MjA4NzUxMTg1OX0.tUarzQSvF6G8awAepNpZOxXdUeU4krShudw4Urf8JyM',
+          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53Y21kamdoZmNvbmJud3Fnem1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5MzU4NTksImV4cCI6MjA4NzUxMTg1OX0.tUarzQSvF6G8awAepNpZOxXdUeU4krShudw4Urf8JyM',
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ source: 'siteguard', email, url: urlInput.value.trim() || null })
+      });
+      if (!res.ok && res.status === 409) {
+        // duplicate — still show success
+      } else if (!res.ok) {
+        throw new Error('Failed');
+      }
+    } catch (e) {
+      // Fallback: save locally if Supabase fails
+      const fallback = JSON.parse(localStorage.getItem('siteguard_leads') || '[]');
+      fallback.push({ email, url: urlInput.value, ts: new Date().toISOString() });
+      localStorage.setItem('siteguard_leads', JSON.stringify(fallback));
+    }
+
+    document.getElementById('step-email').classList.remove('active');
+    document.getElementById('step-email').style.display = 'none';
+    document.getElementById('step-success').classList.add('active');
+  });
+
+  // Enter key support
+  urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') btnScan.click(); });
+  emailInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') btnEmail.click(); });
+</script>
+
+</body>
+</html>
